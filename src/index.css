@@ -1,5 +1,22 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
 @import "tailwindcss";
+@import "@heroui/styles";
 
+@theme {
+  --color-primary: #fffbeb;
+  --color-secondary: #a5abc5;
+  --color-panel: #191e35e0;
+  --color-line: #ffffff1a --shadow-panel: 0 18px 60px #00000029;
+  --font-roboto: "Roboto", sans-serif;
+}
 
+.container {
+  width: clamp(21rem, 85%, 54rem);
+  margin: 0 auto;
+}
 
-
+@layer components {
+  .typography {
+    @apply text-inherit;
+  }
+}
