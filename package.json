@@ -11,10 +11,12 @@
   },
   "dependencies": {
     "@gravity-ui/icons": "^2.24.1",
+    "@hello-pangea/dnd": "^18.0.1",
     "@heroui/react": "^3.2.9",
     "@heroui/styles": "^3.2.9",
     "@tailwindcss/vite": "^4.3.5",
     "clsx": "^2.1.1",
+    "nanoid": "^6.0.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.8",

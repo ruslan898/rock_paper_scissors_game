@@ -1,6 +1,6 @@
 import Box from "./Box";
 import Button from "./Button";
-import SettingMove from "./SettingMove";
+import SettingMovesList from "./SettingMovesList";
 import { Plus, Minus } from "@gravity-ui/icons";
 
 export default function SettingsPanel() {
@@ -24,18 +24,10 @@ export default function SettingsPanel() {
           the top to the bottom. With 3 moves, Paper beats Rock, Scissors beats
           Paper, and Rock beats Scissors.
         </Box>
-        <ul className="text-secondary flex flex-col gap-2">
-          <li>
-            <SettingMove />
-          </li>
-          <li>
-            <SettingMove />
-          </li>
-          <li>
-            <SettingMove />
-          </li>
-        </ul>
-        <div className="flex items-center gap-3 flex-wrap">
+
+        <SettingMovesList />
+
+        <div className="flex flex-wrap items-center gap-3">
           <Button type="button" variant="filled">
             <Plus />
             Add 2 moves
@@ -45,7 +37,7 @@ export default function SettingsPanel() {
             Remove 2 moves
           </Button>
         </div>
-        <div className="flex justify-end gap-3 mt-6">
+        <div className="mt-6 flex justify-end gap-3">
           <Button type="button" variant="outline">
             Cancel
           </Button>
@@ -54,7 +46,7 @@ export default function SettingsPanel() {
           </Button>
         </div>
       </Box>
-      <p className="mt-3 text-sm text-secondary">
+      <p className="text-secondary mt-3 text-sm">
         Changes apply to this session only. Nothing is saved to an account or
         database.
       </p>
