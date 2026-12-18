@@ -2,7 +2,6 @@ import StatusPanel from "../components/StatusPanel";
 import PlayersPanel from "../components/PlayersPanel";
 import ProofCard from "../components/ProofCard";
 import MoveSection from "../components/MoveSection";
-import Footer from "../components/Footer";
 
 export default function Main() {
   return (
@@ -16,7 +15,6 @@ export default function Main() {
         <PlayersPanel />
         <MoveSection />
         <ProofCard />
-        <Footer />
       </div>
     </>
   );
