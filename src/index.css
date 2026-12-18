@@ -6,7 +6,8 @@
   --color-primary: #fffbeb;
   --color-secondary: #a5abc5;
   --color-panel: #191e35e0;
-  --color-line: #ffffff1a --shadow-panel: 0 18px 60px #00000029;
+  --color-line: #333750;
+  --shadow-panel: 0 18px 60px #00000029;
   --font-roboto: "Roboto", sans-serif;
 }
 
@@ -19,4 +20,14 @@
   .typography {
     @apply text-inherit;
   }
+
+  .button {
+    @apply text-inherit;
+  }
+}
+
+.moves {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px
 }
