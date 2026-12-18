@@ -15,19 +15,3 @@
   width: clamp(21rem, 85%, 54rem);
   margin: 0 auto;
 }
-
-@layer components {
-  .typography {
-    @apply text-inherit;
-  }
-
-  .button {
-    @apply text-inherit;
-  }
-}
-
-.moves {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px
-}

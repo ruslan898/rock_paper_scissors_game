@@ -1,27 +1,23 @@
-import { Typography } from "@heroui/react";
 import Box from "./Box";
-import { Button } from "@heroui/react";
 import { NutHex, ArrowRotateLeft } from "@gravity-ui/icons";
+import Button from "./Button";
 
 export default function StatusPanel() {
   return (
     <section>
       <Box className="flex flex-col gap-4 md:flex-row md:justify-between">
         <div>
-          <Typography
-            type="h2"
-            className="text-secondary mb-1 text-xs uppercase"
-          >
+          <h2 className="text-secondary mb-1 text-xs uppercase">
             Current ruleset
-          </Typography>
+          </h2>
           <p className="font-bold">Rock · Paper · Scissors</p>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline">
+          <Button type='link' href="/settings" variant="outline">
             <NutHex />
             Settings
           </Button>
-          <Button variant="secondary" className="bg-blue-600 hover:bg-blue-500">
+          <Button type='button' variant="filled" >
             <ArrowRotateLeft />
             New round
           </Button>

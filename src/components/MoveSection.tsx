@@ -1,4 +1,3 @@
-import { Typography } from "@heroui/react";
 import MoveCard from "./MoveCard";
 
 export default function MoveSection() {
@@ -6,12 +5,9 @@ export default function MoveSection() {
     <section>
       <div className="flex items-center justify-between">
         <div>
-          <Typography
-            type="h2"
-            className="text-secondary mb-1 text-xs uppercase"
-          >
+          <h2 className="text-secondary mb-1 text-xs uppercase">
             Current ruleset
-          </Typography>
+          </h2>
           <p className="text-[22px]">Select a move</p>
         </div>
         <div className="border-line text-secondary rounded-full border px-2.5 py-1.75 text-sm uppercase">

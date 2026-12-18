@@ -1,6 +1,5 @@
 import { ShieldCheck } from "@gravity-ui/icons";
 import Box from "./Box";
-import { Typography } from "@heroui/react";
 
 export default function ProofCard() {
   return (
@@ -12,7 +11,7 @@ export default function ProofCard() {
       </div>
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-4">
-          <Typography type="h5">Fair-play commitment</Typography>
+          <h5>Fair-play commitment</h5>
           <div className="rounded-3xl border border-[#5EEAD4] px-1.75 py-0.75 text-[9px] text-[#5EEAD4]">
             Move commited
           </div>

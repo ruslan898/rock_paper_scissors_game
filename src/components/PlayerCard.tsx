@@ -1,6 +1,6 @@
 import Box from "./Box"
 import { Person } from "@gravity-ui/icons";
-import { Typography, Button } from "@heroui/react";
+import Button from "./Button";
 
 export default function PlayerCard() {
   return (
@@ -9,11 +9,11 @@ export default function PlayerCard() {
       <div className="mt-3 mb-2 flex size-15.5 items-center justify-center rounded-[18px] bg-[#302f51]">
         <Person />
       </div>
-      <Typography type="h3" className="mt-2">
+      <h3 className="mt-2">
         Player
-      </Typography>
+      </h3>
       <p className="text-secondary mb-6 text-sm font-bold">Pick a move below</p>
-      <Button variant="outline">Waiting for choice</Button>
+      <Button type="button" variant="outline">Waiting for choice</Button>
     </Box>
   );
 }
