@@ -4,9 +4,10 @@ type SettingMoveProps = {
   name: string;
   id: string;
   index: number;
+  onInputChange: (id: string, value: string) => void
 };
 
-export default function SettingMove({ name, id, index }: SettingMoveProps) {
+export default function SettingMove({ name, id, index, onInputChange }: SettingMoveProps) {
   return (
     <Draggable draggableId={id} index={index}>
       {(provided) => (
@@ -22,7 +23,8 @@ export default function SettingMove({ name, id, index }: SettingMoveProps) {
           <input
             type="text"
             className="border-line flex-1 rounded-[10px] border bg-[#171b30] px-2 py-1 text-[#f6f5ff]"
-            defaultValue={name}
+            onChange={(e) => onInputChange(id, e.target.value)}
+            value={name}
           />
         </div>
       )}

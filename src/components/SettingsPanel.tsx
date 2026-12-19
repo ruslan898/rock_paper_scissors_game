@@ -1,9 +1,51 @@
+import { useState } from "react";
+import { nanoid } from "nanoid";
 import Box from "./Box";
 import Button from "./Button";
 import SettingMovesList from "./SettingMovesList";
 import { Plus, Minus } from "@gravity-ui/icons";
+import { useGameContext } from "../context/GameContext";
+import { generateMoveName } from "../util";
+import { useNavigate } from "react-router-dom";
 
 export default function SettingsPanel() {
+  const { moves, setMoves } = useGameContext();
+  const [settingsMoves, setSettingsMoves] = useState(moves);
+
+  const navigate = useNavigate();
+
+  function checkNameDuplicates(name: string) {
+    const movesLowercase = settingsMoves.map((move) => move.name.toLowerCase());
+    return movesLowercase.includes(name.toLowerCase());
+  }
+
+  function createMove(count: number = 1) {
+    const newMoves = [];
+    for (let i = 0; i < count; i++) {
+      let newMoveName = generateMoveName();
+      while (checkNameDuplicates(newMoveName)) {
+        newMoveName = generateMoveName();
+      }
+      newMoves.push({ name: newMoveName, id: nanoid() });
+    }
+    return newMoves;
+  }
+
+  function addMoves() {
+    const newMoves = createMove(2);
+    setSettingsMoves((prevVal) => [...prevVal, ...newMoves]);
+  }
+
+  function deleteMoves() {
+    if (settingsMoves.length <= 3) return;
+    setSettingsMoves((prevVal) => prevVal.slice(0, -2));
+  }
+
+  function applyRules() {
+    setMoves(settingsMoves);
+    navigate("/");
+  }
+
   return (
     <section>
       <Box className="space-y-4">
@@ -15,7 +57,7 @@ export default function SettingsPanel() {
             <p className="text-[22px]">Your moves</p>
           </div>
           <div className="border-line text-secondary rounded-full border px-2.5 py-1.75 text-sm uppercase">
-            3 Moves
+            {`${settingsMoves.length} Moves`}
           </div>
         </div>
         <Box className="text-md text-secondary p-3">
@@ -25,23 +67,37 @@ export default function SettingsPanel() {
           Paper, and Rock beats Scissors.
         </Box>
 
-        <SettingMovesList />
+        <SettingMovesList
+          settingsMoves={settingsMoves}
+          setSettingsMoves={setSettingsMoves}
+        />
 
         <div className="flex flex-wrap items-center gap-3">
-          <Button type="button" variant="filled">
+          <Button type="button" variant="filled" onClick={addMoves}>
             <Plus />
             Add 2 moves
           </Button>
-          <Button type="button" variant="outline" className="max-w-3xs">
+          <Button
+            type="button"
+            variant="outline"
+            className="max-w-3xs"
+            onClick={deleteMoves}
+            disabled={settingsMoves.length <= 3}
+          >
             <Minus />
             Remove 2 moves
           </Button>
         </div>
         <div className="mt-6 flex justify-end gap-3">
-          <Button type="button" variant="outline">
+          <Button type="link" href="/" variant="outline">
             Cancel
           </Button>
-          <Button type="button" variant="filled" className="max-w-3xs">
+          <Button
+            type="button"
+            variant="filled"
+            className="max-w-3xs"
+            onClick={applyRules}
+          >
             Apply rules
           </Button>
         </div>

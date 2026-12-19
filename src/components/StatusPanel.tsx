@@ -1,23 +1,28 @@
 import Box from "./Box";
 import { NutHex, ArrowRotateLeft } from "@gravity-ui/icons";
 import Button from "./Button";
+import { useGameContext } from "../context/GameContext";
 
 export default function StatusPanel() {
+  const { moves } = useGameContext();
+
+  const movesStr = moves.map((move) => move.name).join(" · ");
+
   return (
     <section>
-      <Box className="flex flex-col gap-4 md:flex-row md:justify-between">
+      <Box className="flex flex-col gap-4 md:flex-row md:justify-between flex-wrap">
         <div>
           <h2 className="text-secondary mb-1 text-xs uppercase">
             Current ruleset
           </h2>
-          <p className="font-bold">Rock · Paper · Scissors</p>
+          <p className="font-bold">{movesStr}</p>
         </div>
-        <div className="flex gap-2">
-          <Button type='link' href="/settings" variant="outline">
+        <div className="flex gap-2 items-center">
+          <Button type="link" href="/settings" variant="outline">
             <NutHex />
             Settings
           </Button>
-          <Button type='button' variant="filled" >
+          <Button type="button" variant="filled">
             <ArrowRotateLeft />
             New round
           </Button>
