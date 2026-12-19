@@ -9,7 +9,7 @@ import { generateMoveName } from "../util";
 import { useNavigate } from "react-router-dom";
 
 export default function SettingsPanel() {
-  const { moves, setMoves } = useGameContext();
+  const { moves, setMoves, resetGame } = useGameContext();
   const [settingsMoves, setSettingsMoves] = useState(moves);
 
   const navigate = useNavigate();
@@ -43,6 +43,7 @@ export default function SettingsPanel() {
 
   function applyRules() {
     setMoves(settingsMoves);
+    resetGame();
     navigate("/");
   }
 
