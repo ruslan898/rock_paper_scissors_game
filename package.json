@@ -21,7 +21,8 @@
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.8",
     "tailwind-merge": "^3.7.3",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "unique-names-generator": "^4.7.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
