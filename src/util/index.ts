@@ -21,3 +21,21 @@ export function generateMoveName() {
 export function chooseRandomNumber(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
+
+export async function postData<T>(data: T, endpoint = "/api/game/start") {
+    const res = await fetch(`http://localhost:3000${endpoint}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+
+    const body = await res.json().catch(() => null);
+
+    if (!res.ok) {
+      throw new Error(body?.error ?? `HTTP ${res.status}`);
+    }
+
+    return body;
+  }

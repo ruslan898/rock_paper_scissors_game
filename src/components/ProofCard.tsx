@@ -1,7 +1,10 @@
 import { ShieldCheck } from "@gravity-ui/icons";
 import Box from "./Box";
+import { useGameContext } from "../context/GameContext";
 
 export default function ProofCard() {
+  const {gameInfo: {commitment}} = useGameContext()
+
   return (
     <Box className="flex gap-4">
       <div>
@@ -23,7 +26,7 @@ export default function ProofCard() {
         <div className="flex flex-wrap items-center gap-3">
           <span className="text-secondary text-sm uppercase">Commitment</span>
           <span className="text-sm break-all text-[#C4B5FD]">
-            633dee752443970146f2cf2aabf7b7aea46b7e34a3537459698d855c4170af65
+            {commitment ? commitment : '-'}
           </span>
         </div>
       </div>

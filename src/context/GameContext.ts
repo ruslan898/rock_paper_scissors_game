@@ -1,18 +1,31 @@
 import { createContext, useContext } from "react";
-import type { GameInfo } from "./GameProvider";
 
 type GameContextValue = {
   moves: Move[];
   setMoves: React.Dispatch<React.SetStateAction<Move[]>>;
-  movesCount: number;
   gameInfo: GameInfo;
-  finishRound: (id: string) => void;
-  resetGame: () => void
+  setGameInfo: React.Dispatch<React.SetStateAction<GameInfo>>;
+  gameStatus: GameStatus;
+  setGameStatus: React.Dispatch<React.SetStateAction<GameStatus>>;
+  resetGame: () => void;
 };
 
 export type Move = {
   name: string;
   id: string;
+};
+
+export type GameInfo = {
+  gameId: string | null;
+  playerMoveIndex: number | null;
+  computerMoveIndex: number | null;
+  commitment: string | null;
+  isRoundFinished: boolean;
+};
+
+export type GameStatus = {
+  loading: boolean;
+  error: string | null;
 };
 
 export const GameContext = createContext<GameContextValue | null>(null);

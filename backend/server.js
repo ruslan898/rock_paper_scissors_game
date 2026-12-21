@@ -1,9 +1,11 @@
 import express from "express";
 import { randomInt, randomUUID, randomBytes, createHmac } from "crypto";
 import "dotenv/config";
+import cors from "cors";
 
 const app = express();
 const port = process.env.PORT || 3000;
+app.use(cors());
 app.use(express.json());
 let games = [];
 
@@ -26,7 +28,7 @@ function createCommitment(secretKey, payload) {
 function deleteUnusedGames(arr) {
   const now = Date.now();
   return arr.filter(
-    (item) => item.used === true || now - item.createdAt > 10 * 60 * 1000,
+    (item) => !item.used && now - item.createdAt <= 10 * 60 * 1000,
   );
 }
 

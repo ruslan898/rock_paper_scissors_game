@@ -3,8 +3,8 @@ import PlayerCard from "./PlayerCard";
 import { useGameContext } from "../context/GameContext";
 
 export default function PlayerPanel() {
-  const { gameInfo, moves, movesCount } = useGameContext();
-  const { playerChoice, computerChoice, isRoundFinished } = gameInfo;
+  const { gameInfo, moves } = useGameContext();
+  const { playerMoveIndex, computerMoveIndex } = gameInfo;
   const choices = [];
 
   function getRoundResult(
@@ -25,15 +25,22 @@ export default function PlayerPanel() {
 
   let roundResult = null;
 
-  if (!isRoundFinished) {
+  if (playerMoveIndex === null && computerMoveIndex === null) {
     choices.push("Waiting for choice", "???");
-  } else {
-    const playerIndex = moves.findIndex((move) => move.name === playerChoice);
-    const computerIndex = moves.findIndex(
-      (move) => move.name === computerChoice,
+  }
+
+  let playerMoveName = null;
+  let computerMoveName = null;
+
+  if (playerMoveIndex !== null && computerMoveIndex !== null) {
+    playerMoveName = moves[playerMoveIndex].name;
+    computerMoveName = moves[computerMoveIndex].name;
+    roundResult = getRoundResult(
+      playerMoveIndex,
+      computerMoveIndex,
+      moves.length,
     );
-    roundResult = getRoundResult(playerIndex, computerIndex, movesCount);
-    choices.push(playerChoice, computerChoice);
+    choices.push(playerMoveName, computerMoveName);
   }
 
   const resultText = [];
@@ -48,16 +55,16 @@ export default function PlayerPanel() {
     resultText.push(
       "Victory",
       "You win!",
-      `${playerChoice} beats ${computerChoice}.`,
+      `${playerMoveName} beats ${computerMoveName}.`,
     );
   } else if (roundResult === "Defeat") {
     resultText.push(
       "Defeat",
       "Computer wins",
-      `${computerChoice} beats ${playerChoice}.`,
+      `${computerMoveName} beats ${playerMoveName}.`,
     );
   } else if (roundResult === "Draw") {
-    resultText.push("Draw", "A perfect tie", `Both chose ${playerChoice}.`);
+    resultText.push("Draw", "A perfect tie", `Both chose ${playerMoveName}.`);
   }
 
   return (
