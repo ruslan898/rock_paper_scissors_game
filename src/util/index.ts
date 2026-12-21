@@ -22,8 +22,10 @@ export function chooseRandomNumber(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
+const API_URL = import.meta.env.VITE_API_URL ?? "";
+
 export async function postData<T>(data: T, endpoint = "/api/game/start") {
-    const res = await fetch(`http://localhost:3000${endpoint}`, {
+    const res = await fetch(`${API_URL}${endpoint}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
