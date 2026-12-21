@@ -22,7 +22,7 @@ export function chooseRandomNumber(min: number, max: number) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-const API_URL = import.meta.env.VITE_API_URL ?? "";
+const API_URL = 'https://rock-paper-scissors-api-kx9v.onrender.com';
 
 export async function postData<T>(data: T, endpoint = "/api/game/start") {
     const res = await fetch(`${API_URL}${endpoint}`, {
