@@ -15,9 +15,10 @@ export default function ProofCard() {
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-4">
           <h5>Fair-play commitment</h5>
-          <div className="rounded-3xl border border-[#5EEAD4] px-1.75 py-0.75 text-[9px] text-[#5EEAD4]">
+
+          {commitment && <div className="rounded-3xl border border-[#5EEAD4] px-1.75 py-0.75 text-[9px] text-[#5EEAD4]">
             Move commited
-          </div>
+          </div>}
         </div>
         <p className="text-md text-secondary">
           The computer's move is committed with HMAC-SHA256 before you choose.

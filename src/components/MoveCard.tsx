@@ -21,7 +21,7 @@ export default function MoveCard({
       className=" disabled:*:cursor-not-allowed disabled:*:bg-[#151827]"
       disabled={isDisabled}
     >
-      <Box className="hover:bg-accent-soft flex cursor-pointer flex-col items-center gap-2 text-center transition">
+      <Box className="hover:bg-accent-soft flex cursor-pointer flex-col items-center gap-2 text-center transition h-full">
         <h4 className="text-secondary text-[10px] uppercase">Move {index}</h4>
         <p className="text-lg">{name}</p>
       </Box>
