@@ -7,7 +7,8 @@ export default function MoveSection() {
     moves,
     setGameInfo,
     setGameStatus,
-    gameInfo: { isRoundFinished, gameId },
+    gameInfo: { isRoundFinished, gameId, commitment },
+    setRevealData,
   } = useGameContext();
 
   async function finishGame(id: string) {
@@ -23,12 +24,30 @@ export default function MoveSection() {
     setGameStatus({ error: null, loading: true });
 
     try {
-      const res = await postData({
-        gameId,
-        playerMoveIndex: moveIndex,
-      }, "/api/game/reveal");
+      const res = await postData(
+        {
+          gameId,
+          playerMoveIndex: moveIndex,
+        },
+        "/api/game/reveal",
+      );
 
-      setGameInfo((prev) => ({ ...prev, ...res }));
+      const resPayload = {
+        gameId: res.gameId,
+        moves: res.moves,
+        computerMoveIndex: res.computerMoveIndex,
+      };
+
+      setRevealData({
+        secretKey: res.secretKey,
+        payload: resPayload,
+        commitment: res.commitment,
+      });
+
+      setGameInfo((prev) => ({
+        ...prev,
+        computerMoveIndex: res.computerMoveIndex,
+      }));
     } catch (error) {
       setGameStatus((prev) => ({
         ...prev,
@@ -60,7 +79,7 @@ export default function MoveSection() {
             index={index + 1}
             id={move.id}
             onClick={finishGame}
-            isDisabled={isRoundFinished}
+            isDisabled={isRoundFinished || !commitment}
           />
         ))}
       </div>

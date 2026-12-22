@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { nanoid } from "nanoid";
-import type { Move, GameInfo, GameStatus } from "./GameContext";
+import type { Move, GameInfo, GameStatus, RevealData } from "./GameContext";
 import { GameContext } from "./GameContext";
 
 const INITIAL_MOVES = [
@@ -42,7 +42,7 @@ export default function GameProvider({ children }: GameProviderProps) {
 
   const [gameStatus, setGameStatus] = useState(INITIAL_GAME_STATUS);
 
-
+  const [revealData, setRevealData] = useState<RevealData | null>(null);
 
   function resetGame() {
     setGameInfo(INITIAL_GAME_INFO);
@@ -57,8 +57,9 @@ export default function GameProvider({ children }: GameProviderProps) {
         setGameInfo,
         gameStatus,
         setGameStatus,
-
         resetGame,
+        revealData,
+        setRevealData,
       }}
     >
       {children}

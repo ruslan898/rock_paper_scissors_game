@@ -1,6 +1,7 @@
 import Box from "./Box";
 import PlayerCard from "./PlayerCard";
 import { useGameContext } from "../context/GameContext";
+import VerifyFairnessSection from "./VerifyFairnessSection";
 
 export default function PlayerPanel() {
   const { gameInfo, moves } = useGameContext();
@@ -85,6 +86,8 @@ export default function PlayerPanel() {
           <h3 className="text-xl md:text-[30px]">{resultText[1]}</h3>
           <p className="text-secondary text-[14px]">{resultText[2]}</p>
         </div>
+
+        {roundResult && <VerifyFairnessSection />}
       </Box>
     </section>
   );

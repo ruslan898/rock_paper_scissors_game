@@ -8,6 +8,8 @@ type GameContextValue = {
   gameStatus: GameStatus;
   setGameStatus: React.Dispatch<React.SetStateAction<GameStatus>>;
   resetGame: () => void;
+  revealData: RevealData | null;
+  setRevealData: React.Dispatch<React.SetStateAction<RevealData | null>>;
 };
 
 export type Move = {
@@ -26,6 +28,16 @@ export type GameInfo = {
 export type GameStatus = {
   loading: boolean;
   error: string | null;
+};
+
+export type RevealData = {
+  secretKey: string;
+  payload: {
+    gameId: string;
+    moves: string[];
+    computerMoveIndex: number;
+  };
+  commitment: string;
 };
 
 export const GameContext = createContext<GameContextValue | null>(null);
